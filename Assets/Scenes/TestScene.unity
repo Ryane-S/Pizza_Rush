@@ -494,7 +494,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowPlayer
   player: {fileID: 873624967}
-  offset: {x: 0, y: 2, z: -6}
+  positionOffset: {x: 0, y: 2, z: -6}
+  rotationOffset: {x: 11.57, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1082,7 +1083,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 902c474ba37b04f44a1128f14a73f694, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControllerCube
-  speed: 50
+  speed: 0.4
+  reverseSpeed: 0.4
+  rotationSpeed: 40
 --- !u!1 &2017735385
 GameObject:
   m_ObjectHideFlags: 0

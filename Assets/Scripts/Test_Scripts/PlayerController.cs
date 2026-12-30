@@ -3,11 +3,16 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    Rigidbody rb;
+    private Rigidbody rb;
 
     [Header("Player Movements")]
     [SerializeField] private float speed = 1.0f;
-    private Vector3 input;
+    [SerializeField] private float reverseSpeed = 1.0f;
+    [SerializeField] private float rotationSpeed = 100f;
+    
+    // Rotation and translation movements separation
+    private float moveInput;
+    private float turnInput;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,17 +24,33 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         var kb = Keyboard.current;
-        input = Vector3.zero;
+        moveInput = 0f;
+        turnInput = 0f;
 
-        if (kb.FindKeyOnCurrentKeyboardLayout("q").isPressed || kb.leftArrowKey.isPressed) input.x = -1f;
-        if (kb.FindKeyOnCurrentKeyboardLayout("d").isPressed || kb.rightArrowKey.isPressed) input.x = 1f;
-        if (kb.FindKeyOnCurrentKeyboardLayout("z").isPressed || kb.upArrowKey.isPressed) input.z = 1f;
-        if (kb.FindKeyOnCurrentKeyboardLayout("s").isPressed || kb.downArrowKey.isPressed) input.z = -1f;
+        if (kb.FindKeyOnCurrentKeyboardLayout("q").isPressed || kb.leftArrowKey.isPressed) turnInput = -1f;
+        if (kb.FindKeyOnCurrentKeyboardLayout("d").isPressed || kb.rightArrowKey.isPressed) turnInput = 1f;
+        if (kb.FindKeyOnCurrentKeyboardLayout("z").isPressed || kb.upArrowKey.isPressed) moveInput = 1f;
+        if (kb.FindKeyOnCurrentKeyboardLayout("s").isPressed || kb.downArrowKey.isPressed) moveInput = -1f;
     }
 
     // Physics Handler
     private void FixedUpdate()
     {
-        rb.AddForce(input.normalized * speed, ForceMode.Force);
+        // Choose forward or reverse speed
+        float currentSpeed;
+        if (moveInput >= 0f) currentSpeed = speed;
+        else currentSpeed = reverseSpeed;
+
+        // Move in the direction the player is facing
+        Vector3 movementDirection = transform.forward * moveInput;
+        rb.AddForce(movementDirection * currentSpeed, ForceMode.VelocityChange);
+
+        // Rotate while moving
+        if (moveInput != 0f && turnInput != 0) // You can't rotate without moving
+        {
+            float turnAmount = turnInput * rotationSpeed * Time.deltaTime;
+            Quaternion turnRotation = Quaternion.Euler(0f, turnAmount, 0f);
+            rb.MoveRotation(rb.rotation * turnRotation);
+        }
     }
 }
