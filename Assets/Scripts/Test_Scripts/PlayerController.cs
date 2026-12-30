@@ -46,7 +46,7 @@ public class PlayerController : MonoBehaviour
         rb.AddForce(movementDirection * currentSpeed, ForceMode.VelocityChange);
 
         // Rotate while moving
-        if (moveInput != 0f && turnInput != 0) // You can't rotate without moving
+        if (moveInput != 0f && turnInput != 0f) // You can't rotate without moving
         {
             float turnAmount = turnInput * rotationSpeed * Time.deltaTime;
             Quaternion turnRotation = Quaternion.Euler(0f, turnAmount, 0f);

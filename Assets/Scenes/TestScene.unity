@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 36154390}
   - component: {fileID: 36154389}
   - component: {fileID: 36154388}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: East_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -243,7 +243,7 @@ GameObject:
   - component: {fileID: 164598320}
   - component: {fileID: 164598319}
   - component: {fileID: 164598318}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: West_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -494,8 +494,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowPlayer
   player: {fileID: 873624967}
+  playerUpperOffset: {x: 0, y: 1.5, z: 0}
   positionOffset: {x: 0, y: 2, z: -6}
   rotationOffset: {x: 11.57, y: 0, z: 0}
+  collisionRadius: 0.2
+  collisionPadding: 0.1
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -781,7 +787,7 @@ GameObject:
   - component: {fileID: 787268668}
   - component: {fileID: 787268667}
   - component: {fileID: 787268666}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: North_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1098,7 +1104,7 @@ GameObject:
   - component: {fileID: 2017735389}
   - component: {fileID: 2017735388}
   - component: {fileID: 2017735387}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: South_Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
