@@ -10,11 +10,19 @@ public class GameManager : MonoBehaviour
     [Header("Game Score")]
     public int score = 0;
 
+    [Header("UI Settings")]
+    [SerializeField] private UIManager uiManager;
+
     private float gameDuration;
     private float elapsedTime = 0f;
     private Transform currentDestination;
     private bool hasOrder = false;
     private bool gameEnded = false;
+
+    public float RemainingTime
+    {
+        get { return Mathf.Max(0f, gameDuration - elapsedTime); }
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,29 +43,37 @@ public class GameManager : MonoBehaviour
     public void PickupOrder()
     {
         if (gameEnded) return;
-        if (hasOrder) Debug.Log("You already have an order");
+        if (hasOrder)
+        {
+            uiManager.ShowMessage("You already have an order !");
+            return;
+        }
 
         // Choose next destination randomly
         int randomIndex = Random.Range(0, deliveryZones.Length);
         currentDestination = deliveryZones[randomIndex];
         hasOrder = true;
-        Debug.Log("New Order ! Go to : " + currentDestination.parent.name);
+        uiManager.ShowMessage("New Order ! Go to : " + currentDestination.parent.name);
     }
 
     public void DeliverOrder(Transform deliveryZone)
     {
         if (gameEnded) return;
-        if (!hasOrder) Debug.Log("You don't have an order !");
+        if (!hasOrder)
+        {
+            uiManager.ShowMessage("You don't have an order !");
+            return;
+        }
 
         // If the delivered zone is the right one, increment score
         if (deliveryZone == currentDestination)
         {
             score++;
-            Debug.Log("Delivery Successful !");
+            uiManager.ShowMessage("Delivery Successful !");
             hasOrder = false;
             currentDestination = null;
         }
-        else Debug.Log("Wrong House ! Keep Looking ...");
+        else uiManager.ShowMessage("Wrong House ! Keep Looking ...");
     }
 
     public void QuitToMainMenu()
