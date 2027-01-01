@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,6 +13,10 @@ public class GameManager : MonoBehaviour
 
     [Header("UI Settings")]
     [SerializeField] private UIManager uiManager;
+
+    [Header("End Game UI")]
+    [SerializeField] private GameObject endPanel;
+    [SerializeField] private TMP_Text finalScoreText;
 
     private float gameDuration;
     private float elapsedTime = 0f;
@@ -28,7 +33,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         gameDuration = dayNightCycle.CycleDuration;
-        Debug.Log("Game Duration : " + gameDuration);
+        endPanel.SetActive(false);
     }
 
     // Update is called once per frame
@@ -89,7 +94,7 @@ public class GameManager : MonoBehaviour
     private void EndGame()
     {
         gameEnded = true;
-        Debug.Log("END !");
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
+        finalScoreText.text = "Final Score : " + score;
+        endPanel.SetActive(true);
     }
 }
