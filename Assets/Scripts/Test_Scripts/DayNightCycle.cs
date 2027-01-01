@@ -14,6 +14,12 @@ public class DayNightCycle : MonoBehaviour
     private Vector3 startRotation;
     private float elapsedTime = 0f;
 
+    // Cycle duration getter
+    public float CycleDuration
+    {
+        get { return cycleDuration; }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
