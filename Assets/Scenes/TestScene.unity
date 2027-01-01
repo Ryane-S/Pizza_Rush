@@ -1478,7 +1478,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a02078ab1b6f1b4c87e64aa83f4a855, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNightCycle
-  cycleDuration: 10
+  cycleDuration: 60
   rotationAmount: 180
   dayIntensity: 1
   nightIntensity: 0.05
@@ -1834,7 +1834,7 @@ GameObject:
   - component: {fileID: 555702806}
   m_Layer: 0
   m_Name: PickupZone
-  m_TagString: Untagged
+  m_TagString: Pickup
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2520,6 +2520,7 @@ GameObject:
   - component: {fileID: 873624968}
   - component: {fileID: 873624972}
   - component: {fileID: 873624973}
+  - component: {fileID: 873624974}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2662,6 +2663,19 @@ MonoBehaviour:
   speed: 0.3
   reverseSpeed: 0.3
   rotationSpeed: 40
+--- !u!114 &873624974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873624967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bd41de68fd6a3b4b86cd6f6150cbfdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDelivery
+  gameManager: {fileID: 1813201751}
 --- !u!1 &1003696267
 GameObject:
   m_ObjectHideFlags: 0
@@ -2676,7 +2690,7 @@ GameObject:
   - component: {fileID: 1003696269}
   m_Layer: 0
   m_Name: DeliveryZone
-  m_TagString: Untagged
+  m_TagString: Delivery
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4130,6 +4144,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   dayNightCycle: {fileID: 410087043}
+  deliveryZones:
+  - {fileID: 1003696268}
+  - {fileID: 2058675166}
+  score: 0
 --- !u!1 &1886555749
 GameObject:
   m_ObjectHideFlags: 0
@@ -4482,7 +4500,7 @@ GameObject:
   - component: {fileID: 2058675167}
   m_Layer: 0
   m_Name: DeliveryZone
-  m_TagString: Untagged
+  m_TagString: Delivery
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
