@@ -94,6 +94,8 @@ public class GameManager : MonoBehaviour
     private void EndGame()
     {
         gameEnded = true;
+
+        // Display the final score and endPanel
         finalScoreText.text = "Final Score : " + score;
         endPanel.SetActive(true);
     }
